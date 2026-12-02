@@ -1,0 +1,40 @@
+name: Validate & Index Packs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository unit tests
+        run: python -m unittest discover -s tests -t tests -v
+
+      - name: Verify packs on pull request
+        if: github.event_name == 'pull_request'
+        run: python scripts/build_index.py --verify --skip-index-sync-check --repo "${{ github.repository }}"
+
+      - name: Rebuild and verify index on main
+        if: github.event_name == 'push'
+        run: |
+          python scripts/build_index.py --write --repo "${{ github.repository }}"
+          if [ -n "$(git status --porcelain index)" ]; then
+            git config user.name "simsima-community-bot"
+            git config user.email "simsima-bot@users.noreply.github.com"
+            git add index
+            git commit -m "chore(index): rebuild community pack index [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+          python scripts/build_index.py --verify --repo "${{ github.repository }}"

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "auto_publish_new_authors": false,
+  "authors": {
+    "206228427": {
+      "github_login": "ishak10123",
+      "trust_tier": "moderator"
+    },
+    "350765816": {
+      "github_login": "ishak10245-crypto",
+      "trust_tier": "moderator"
+    }
+  }
+}
