@@ -174,6 +174,7 @@ def validate_and_collect_index(
             {
                 "pack_id": pack_id,
                 "game_id": game_id,
+                "game_title": str(meta.get("game_name") or game_id),
                 "game_name": str(meta.get("game_name") or ""),
                 "title": str(meta.get("title") or ""),
                 "description": str(meta.get("description") or ""),
@@ -194,18 +195,28 @@ def validate_and_collect_index(
         approved_pack_count += 1
         rel_file = str(published_ver.get("file_path"))
         download_url = f"https://raw.githubusercontent.com/{repo_slug}/{branch}/{rel_file}"
+        entry_count = int(published_ver.get("entry_count") or 0)
+        byte_size = int(published_ver.get("byte_size") or 0)
+        build_id = str(published_ver.get("build_id") or "")
+        trust_counts_dict = dict(published_ver.get("trust_counts") or {})
+        verified_count = int(trust_counts_dict.get("verified") or 0)
+        verified_ratio = round(verified_count / entry_count, 4) if entry_count > 0 else 0.0
         latest_ver_obj = {
             "version_number": int(published_ver.get("version_number") or 1),
-            "entry_count": int(published_ver.get("entry_count") or 0),
+            "entry_count": entry_count,
             "pack_sha256": str(published_ver.get("pack_sha256") or ""),
-            "byte_size": int(published_ver.get("byte_size") or 0),
-            "build_id": str(published_ver.get("build_id") or ""),
+            "byte_size": byte_size,
+            "size_bytes": byte_size,
+            "build_id": build_id,
+            "target_build_id": build_id,
             "release_notes": str(published_ver.get("release_notes") or ""),
             "status": str(published_ver.get("status") or "published"),
             "file_path": rel_file,
             "download_url": download_url,
+            "verified_count": verified_count,
+            "verified_ratio": verified_ratio,
             "role_counts": dict(published_ver.get("role_counts") or {}),
-            "trust_counts": dict(published_ver.get("trust_counts") or {}),
+            "trust_counts": trust_counts_dict,
             "review_counts": dict(published_ver.get("review_counts") or {}),
             "origin_counts": dict(published_ver.get("origin_counts") or {}),
             "created_at": str(published_ver.get("created_at") or ""),
@@ -215,11 +226,12 @@ def validate_and_collect_index(
             "game_id": game_id,
             "game_name": str(meta.get("game_name") or ""),
             "executable_name": str(meta.get("executable_name") or ""),
-            "build_id": str(published_ver.get("build_id") or meta.get("build_id") or ""),
+            "build_id": build_id or str(meta.get("build_id") or ""),
             "title": str(meta.get("title") or ""),
             "description": str(meta.get("description") or ""),
             "source_lang": str(meta.get("source_lang") or "auto"),
             "target_lang": str(meta.get("target_lang") or "ar"),
+            "published_version": int(meta.get("published_version") or 1),
             "status": status,
             "downloads_count": int(meta.get("downloads_count") or 0),
             "created_at": str(meta.get("created_at") or ""),
