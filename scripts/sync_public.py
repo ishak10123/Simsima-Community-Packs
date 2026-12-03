@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from build_index import (
     load_authors_config,
@@ -22,7 +22,11 @@ MARKER = "simsima-community-v2"
 
 
 def read_public(path):
-    with urlopen(ORIGIN + path, timeout=30) as response:
+    request = Request(
+        ORIGIN + path,
+        headers={"User-Agent": "Simsima-Community-Packs/1.0 (+https://github.com/ishak10123/Simsima-Community-Packs)"},
+    )
+    with urlopen(request, timeout=30) as response:
         data = response.read(4 * 1024 * 1024 + 1)
     if len(data) > 4 * 1024 * 1024:
         raise ValueError("Public response exceeded allowed size")
