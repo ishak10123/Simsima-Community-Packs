@@ -235,8 +235,29 @@ class CommunityPacksRepoTests(unittest.TestCase):
         with self.assertRaises(PackContractError):
             validate_and_collect_index(self.root, verify_blobs=True)
 
+    def test_auto_publish_new_authors_allows_direct_publish_when_enabled(self) -> None:
+        cfg_path = self.root / "config" / "authors.json"
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        cfg["auto_publish_new_authors"] = True
+        cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+        res = apply_submission_to_repo(
+            self.root,
+            _sample_pack_bytes(target_logical="نشر مباشر لمساهم جديد"),
+            author_github_user_id=5005,
+            author_github_login="brandnewuser",
+            title="تعريب مباشر",
+            submission_id="sub-auto",
+        )
+        self.assertEqual(res["mode"], "direct")
+        self.assertTrue(res["published_immediately"])
+        game_file = self.root / "index" / "games" / game_index_filename("steam:2442460")
+        self.assertTrue(game_file.is_file())
+
     def test_actual_repo_state_verifies_cleanly(self) -> None:
-        # Protects the real committed repository state on every CI run
+        # Protects the real committed repository state and live policy on every CI run
+        cfg = json.loads((REPO_ROOT / "config" / "authors.json").read_text(encoding="utf-8"))
+        self.assertTrue(bool(cfg.get("auto_publish_new_authors")))
         rc = build_index_main(["--repo-root", str(REPO_ROOT), "--verify"])
         self.assertEqual(rc, 0)
 
