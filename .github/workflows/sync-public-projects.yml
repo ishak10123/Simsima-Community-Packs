@@ -1,0 +1,31 @@
+name: Sync public community projects
+on:
+  repository_dispatch:
+    types: [simsima-sync-public]
+  workflow_dispatch:
+  schedule:
+    - cron: '12,42 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: simsima-public-mirror
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/sync_public.py
+      - run: python scripts/build_index.py --verify
+      - name: Publish verified catalog
+        run: |
+          git add -- packs index
+          if ! git diff --cached --quiet; then
+            git -c user.name=simsima-community-bot -c user.email=simsima-bot@users.noreply.github.com commit -m "Sync approved public community releases"
+            git push origin HEAD:main
+          fi
