@@ -1,6 +1,14 @@
 {
   "schema_version": 1,
-  "packs_count": 0,
-  "games_count": 0,
-  "games": []
+  "packs_count": 1,
+  "games_count": 1,
+  "games": [
+    {
+      "game_id": "custom:simsima-e2e-test",
+      "game_name": "Simsima E2E Cloud Verification",
+      "index_path": "index/games/custom-simsima-e2e-test-2909c0fa2f95.json",
+      "packs_count": 1,
+      "latest_updated_at": "2026-12-03T10:30:28Z"
+    }
+  ]
 }

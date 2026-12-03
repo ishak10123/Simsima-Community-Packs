@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "author": {
+    "author_id": "gh_350765816",
+    "github_user_id": 350765816,
+    "github_login": "ishak10245-crypto",
+    "display_name": "ishak10245-crypto",
+    "avatar_url": "https://avatars.githubusercontent.com/u/350765816?v=4",
+    "trust_tier": "moderator"
+  },
+  "packs": [
+    {
+      "pack_id": "pk_d20280f75dda010017a7",
+      "game_id": "custom:simsima-e2e-test",
+      "game_title": "Simsima E2E Cloud Verification",
+      "game_name": "Simsima E2E Cloud Verification",
+      "title": "Simsima E2E Cloud Verification Pack",
+      "description": "Automated live cloud verification for Worker + GitHub Actions + Raw index",
+      "source_lang": "auto",
+      "target_lang": "ar",
+      "latest_version": 1,
+      "published_version": 1,
+      "status": "approved",
+      "downloads_count": 0,
+      "created_at": "2026-12-03T10:30:28Z",
+      "updated_at": "2026-12-03T10:30:28Z"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "format": "simsima.translation_pack",
+  "pack_schema_version": 1,
+  "game": {
+    "game_id": "custom:simsima-e2e-test",
+    "title": "Simsima E2E Cloud Verification",
+    "engine_id": "unity",
+    "runtime_variant": "mono",
+    "executable_name": "SimsimaE2ETest.exe",
+    "steam_appid": "",
+    "build_id": ""
+  },
+  "source_language": "auto",
+  "target_language": "ar",
+  "entry_count": 2,
+  "entries": [
+    {
+      "unit_id": "5064b09d7bbf45d49f8748b605e081fa",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "anchor_type": "text",
+      "anchor_key": "",
+      "role": "ui",
+      "source_raw": "New Game",
+      "source_norm": "New Game",
+      "source_sha256": "28f9044138a54b95f198b450b2b02af43921f0d50450885875653e6443115f35",
+      "target_logical": "لعبة جديدة",
+      "origin": "human_edited",
+      "trust_level": "verified",
+      "review_status": "approved"
+    },
+    {
+      "unit_id": "22a5119b02203fe4207e1120efd22ec7",
+      "source_lang": "en",
+      "target_lang": "ar",
+      "anchor_type": "text",
+      "anchor_key": "",
+      "role": "ui",
+      "source_raw": "Start Menu",
+      "source_norm": "Start Menu",
+      "source_sha256": "03029b03191d4ae3afe0bcce277539a3e6e548baa47f40b3ebb8bd53ad07f1ba",
+      "target_logical": "القائمة الرئيسية",
+      "origin": "human_edited",
+      "trust_level": "verified",
+      "review_status": "approved"
+    }
+  ]
+}
