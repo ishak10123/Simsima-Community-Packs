@@ -1,0 +1,4 @@
+# Canonical pack digests and generated indexes include LF bytes on all platforms.
+packs/**/*.json text eol=lf
+index/**/*.json text eol=lf
+index/catalog.json text eol=lf
